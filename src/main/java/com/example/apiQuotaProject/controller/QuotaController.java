@@ -18,8 +18,12 @@ public class QuotaController {
     public ResponseEntity<ApiKey> getApiKeyDetails(@PathVariable String keyValue){
         ApiKey keyDetails = quotaService.getKeyDetails(keyValue);
          if (keyDetails==null){
-             return new ResponseEntity.notFound().build;
+             return ResponseEntity.notFound().build();
          }
-         return new ResponseEntity.ok(keyDetails);
+         return ResponseEntity.ok(keyDetails);
+    }
+    @GetMapping("/test")
+    public String test() {
+        return "API is working!";
     }
 }

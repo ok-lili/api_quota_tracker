@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@Table(name = "api_keys")
 @AllArgsConstructor
 @NoArgsConstructor
 public class ApiKey {
@@ -14,7 +15,7 @@ public class ApiKey {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    @Column(name="apiKey")
+    @Column(name="apikey")
     private String apiKey;
     @Column(name="plan")
     private String plan;
